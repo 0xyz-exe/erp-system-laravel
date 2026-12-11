@@ -1,11 +1,13 @@
 # ERP System (Laravel)
 
-Modular Enterprise Resource Planning system built with Laravel 11/13, Blade, Tailwind CSS, and transactional integrity across inventory, purchasing, sales, finance, and human resources.
+Modular Enterprise Resource Planning system built with Laravel 13 (composer constraint ^13.17), Blade, Tailwind CSS, and transactional integrity across inventory, purchasing, sales, finance, and human resources.
 
-[![Tests](https://img.shields.io/badge/tests-31%20passed-brightgreen.svg)]()
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)]()
+[Testing and verification](docs/ENGINEERING-STATUS.md)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ---
+
+Project verification and limitations: [Engineering status](docs/ENGINEERING-STATUS.md) · [Security policy](SECURITY.md).
 
 ## 1. Project Overview
 
@@ -15,7 +17,7 @@ The **ERP System** provides enterprises with end-to-end operational traceability
 - **Sales**: Customer directory, Sales Orders (SO), pre-fulfillment inventory checks, and automatic stock deduction.
 - **Finance**: Chart of accounts, multi-type ledger transactions (income/expense), and dynamic balance calculation.
 - **Human Resources (HR)**: Department hierarchy, job positions, employee records, and salary administration.
-- **Audit Logs**: Immutable system-wide trail recording operational events (module, action, user, timestamp).
+- **Audit Logs**: System-wide trail recording operational events (module, action, user, timestamp).
 
 ---
 
@@ -45,11 +47,11 @@ The **ERP System** provides enterprises with end-to-end operational traceability
 
 ## 3. Technology Stack
 
-- **Backend**: Laravel 11/13, Eloquent ORM, DB Transactions
+- **Backend**: Laravel 13 (composer constraint ^13.17), Eloquent ORM, DB Transactions
 - **Auth**: Laravel Breeze
 - **Database**: SQLite (default local) / PostgreSQL compatible
 - **Frontend**: Blade + Tailwind CSS + Vite
-- **Testing**: PHPUnit / Pest (31 automated tests, 92 assertions)
+- **Testing**: PHPUnit / Pest; earlier README reported 31 tests and 92 assertions, not re-run in this review
 
 ---
 
