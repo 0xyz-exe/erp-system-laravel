@@ -1,5 +1,7 @@
 # ERP System (Laravel)
 
+[![Laravel CI](https://github.com/0xyz-exe/erp-system-laravel/actions/workflows/laravel-ci.yml/badge.svg?branch=main)](https://github.com/0xyz-exe/erp-system-laravel/actions/workflows/laravel-ci.yml)
+
 Modular Enterprise Resource Planning system built with Laravel 13 (composer constraint ^13.17), Blade, Tailwind CSS, and transactional integrity across inventory, purchasing, sales, finance, and human resources.
 
 [Testing and verification](docs/ENGINEERING-STATUS.md)

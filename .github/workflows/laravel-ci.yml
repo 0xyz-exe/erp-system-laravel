@@ -1,0 +1,65 @@
+name: Laravel CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: bcmath, pdo_sqlite, pdo_pgsql, fileinfo, zip, mbstring
+          coverage: xdebug
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: cp .env.example .env
+      - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist --no-progress
+      - run: composer check-platform-reqs
+      - run: php artisan key:generate --force
+      - run: npm ci
+      - run: npm run build
+      - name: PHPUnit and coverage
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ':memory:'
+        run: vendor/bin/phpunit --coverage-text --coverage-clover=coverage.xml
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: phpunit-coverage
+          path: coverage.xml
+          if-no-files-found: error
+      - run: php artisan view:cache
+
+  security:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: composer audit --locked
+      - name: npm dependency audit (high and critical gate)
+        if: always()
+        run: npm audit --audit-level=high
